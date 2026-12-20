@@ -77,3 +77,14 @@
   .measure { stroke: #8e44ad; stroke-width: 1.5; }
   .measure-label { fill: #8e44ad; font-size: 14px; }
   .animate { display: flex; align-items: center; gap: 6px; }
+  h2 { font-size: 1.15rem; margin: 24px 0 8px; }
+  main p, main li { line-height: 1.6; }
+  .formula { background: #fff; border: 1px solid var(--grid); border-radius: 8px; padding: 8px 16px; display: inline-block; }
+  figure.stage { margin: 16px 0; }
+  figcaption { padding: 8px; }
+  .wave-p { fill: none; stroke: #8e44ad; stroke-width: 2.5; }
+  .avg-line { stroke: #8e44ad; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .tri-p { stroke: var(--wave); stroke-width: 2.5; }
+  .tri-q { stroke: var(--accent); stroke-width: 2.5; }
+  .tri-s { stroke: var(--ink); stroke-width: 2.5; }
+  .right-angle { fill: none; stroke: #b2bec3; stroke-width: 1; }

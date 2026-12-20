@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rozdział 4: Moc bierna i pozorna — Tangens phi</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Strona główna</a></p>
+  <h1>Rozdział 4: Moc bierna Q i moc pozorna S</h1>
+  <p class="lead">
+    Cewka i kondensator nie zużywają energii na stałe — magazynują ją i oddają.
+    Ta wymiana energii to moc bierna, a razem z mocą czynną tworzy moc pozorną.
+  </p>
+
+  <h2>Skąd bierze się moc bierna?</h2>
+  <p>
+    Cewka magazynuje energię w polu magnetycznym, a kondensator w polu elektrycznym.
+    W jednej części okresu pobierają energię z sieci, w drugiej ją oddają.
+    Średnio nie zużywają energii, ale źródło musi tę energię „przesyłać” tam i z powrotem.
+    Ta wymiana to <strong>moc bierna</strong>:
+  </p>
+  <p><span class="formula">Q = U · I · sin φ&nbsp;&nbsp;[var]</span></p>
+  <p>
+    Moc bierna nie wykonuje użytecznej pracy, ale <strong>obciąża przewody, transformatory
+    i źródła</strong> — muszą one przenosić większy prąd, niż wynikałoby to z samej pracy.
+  </p>
+
+  <h2>Indukcyjna czy pojemnościowa?</h2>
+  <p>
+    Znak mocy biernej nawiązuje do rozdziału 2: przy obciążeniu <strong>indukcyjnym</strong>
+    (prąd opóźnia napięcie) Q &gt; 0 — to moc bierna indukcyjna. Przy obciążeniu
+    <strong>pojemnościowym</strong> (prąd wyprzedza napięcie) Q &lt; 0 — moc bierna
+    pojemnościowa. Znak mówi, w którą stronę „krąży” energia między źródłem a odbiornikiem.
+  </p>
+
+  <h2>Moc pozorna i trójkąt mocy</h2>
+  <p>
+    <strong>Moc pozorna</strong> S = U · I [VA] opisuje całkowite obciążenie źródła.
+    Moc czynna P, bierna Q i pozorna S tworzą trójkąt prostokątny:
+  </p>
+  <p><span class="formula">S² = P² + Q²</span></p>
+
+  <figure class="stage">
+    <svg viewBox="0 0 600 340" role="img" aria-labelledby="fig4">
+      <title id="fig4">Trójkąt mocy: moc czynna P, moc bierna Q i moc pozorna S jako boki trójkąta prostokątnego z kątem phi</title>
+      <line class="tri-p" x1="70" y1="280" x2="400" y2="280" />
+      <line class="tri-q" x1="400" y1="280" x2="400" y2="90" />
+      <line class="tri-s" x1="70" y1="280" x2="400" y2="90" />
+      <path class="right-angle" d="M 400 260 L 380 260 L 380 280" />
+      <path class="arc-phi" d="M 116 280 A 46 46 0 0 0 109.9 257.0" />
+      <text class="phi-label" x="141.5" y="260.9">φ</text>
+      <text class="axis-label" x="235" y="308" text-anchor="middle">P — czynna [W]</text>
+      <text class="axis-label" x="415" y="190">Q — bierna [var]</text>
+      <text class="axis-label" x="215" y="150" text-anchor="end">S — pozorna [VA]</text>
+    </svg>
+    <figcaption class="note">
+      Trójkąt mocy: P jest przyprostokątną poziomą, Q pionową, a S przeciwprostokątną.
+      Kąt φ między S a P to ten sam kąt przesunięcia fazowego z rozdziału 2.
+    </figcaption>
+  </figure>
+
+  <h2>Przykład liczbowy</h2>
+  <p>
+    Dla U = 230 V, I = 10 A i cos φ = 0,8 (sin φ = 0,6):
+  </p>
+  <ul>
+    <li>S = 230 · 10 = <strong>2300 VA</strong>,</li>
+    <li>P = 2300 · 0,8 = <strong>1840 W</strong>,</li>
+    <li>Q = 2300 · 0,6 = <strong>1380 var</strong>.</li>
+  </ul>
+  <p>Sprawdzenie z trójkąta: 1840² + 1380² = 2300².</p>
+
+  <p class="note">
+    Im większy kąt φ, tym większa część mocy pozornej to moc bierna — większe obciążenie
+    sieci bez użytecznej pracy.
+  </p>
+  <p><a href="rozdzial-3.html">← Rozdział 3: Moc czynna</a> · <a href="rozdzial-5.html">Rozdział 5: cos φ i tg φ →</a></p>
+</main>
+</body>
+</html>
