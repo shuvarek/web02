@@ -1,0 +1,55 @@
+  :root {
+    --accent: #e67e22;
+    --wave: #2980b9;
+    --ink: #2c3e50;
+    --muted: #7f8c8d;
+    --grid: #dfe6e9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: #fafbfc;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 8px; }
+  .lead { margin: 0 0 16px; color: var(--muted); max-width: 70ch; }
+  .stage {
+    background: #fff;
+    border: 1px solid var(--grid);
+    border-radius: 12px;
+    padding: 8px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .axis { stroke: #b2bec3; stroke-width: 1; }
+  .circle-outline { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .grid-line { stroke: var(--grid); stroke-width: 1; }
+  .base-line { stroke: #b2bec3; stroke-width: 1.5; }
+  .tick-label, .axis-label { fill: var(--muted); font-size: 13px; }
+  .wave { fill: none; stroke: var(--wave); stroke-width: 2.5; }
+  .connector { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .radius { stroke: var(--accent); stroke-width: 2; }
+  .arc { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  .point { fill: var(--accent); }
+  .center { fill: var(--ink); }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 16px;
+  }
+  button {
+    font: inherit;
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover { opacity: 0.85; }
+  .speed { display: flex; align-items: center; gap: 8px; }
+  .readouts { display: flex; gap: 24px; font-variant-numeric: tabular-nums; }
+  .note { margin-top: 12px; color: var(--muted); font-size: 0.9rem; max-width: 75ch; }
