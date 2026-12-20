@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Obrót po okręgu → sinusoida</title>
+<style>
+  :root {
+    --accent: #e67e22;
+    --wave: #2980b9;
+    --ink: #2c3e50;
+    --muted: #7f8c8d;
+    --grid: #dfe6e9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: #fafbfc;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 8px; }
+  .lead { margin: 0 0 16px; color: var(--muted); max-width: 70ch; }
+  .stage {
+    background: #fff;
+    border: 1px solid var(--grid);
+    border-radius: 12px;
+    padding: 8px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .axis { stroke: #b2bec3; stroke-width: 1; }
+  .circle-outline { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .grid-line { stroke: var(--grid); stroke-width: 1; }
+  .base-line { stroke: #b2bec3; stroke-width: 1.5; }
+  .tick-label, .axis-label { fill: var(--muted); font-size: 13px; }
+  .wave { fill: none; stroke: var(--wave); stroke-width: 2.5; }
+  .connector { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .radius { stroke: var(--accent); stroke-width: 2; }
+  .arc { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  .point { fill: var(--accent); }
+  .center { fill: var(--ink); }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 16px;
+  }
+  button {
+    font: inherit;
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover { opacity: 0.85; }
+  .speed { display: flex; align-items: center; gap: 8px; }
+  .readouts { display: flex; gap: 24px; font-variant-numeric: tabular-nums; }
+  .note { margin-top: 12px; color: var(--muted); font-size: 0.9rem; max-width: 75ch; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Jak obrót punktu po okręgu tworzy sinusoidę</h1>
+  <p class="lead">
+    Punkt obraca się po okręgu przeciwnie do wskazówek zegara. Jego wysokość nad poziomą osią
+    wynosi sin(θ) — dokładnie tyle, ile pokazuje niebieski wykres po prawej.
+  </p>
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 1000 500" role="img" aria-labelledby="sceneTitle">
+      <title id="sceneTitle">Animacja: punkt obracający się po okręgu i powstająca z niego sinusoida</title>
+      <g id="circleGroup">
+        <line class="axis" x1="50" y1="250" x2="450" y2="250" />
+        <line class="axis" x1="250" y1="50" x2="250" y2="450" />
+        <circle class="circle-outline" cx="250" cy="250" r="180" />
+        <circle class="center" cx="250" cy="250" r="3.5" />
+        <path id="arc" class="arc" d="" />
+        <line id="radius" class="radius" x1="250" y1="250" x2="430" y2="250" />
+        <circle id="circlePoint" class="point" cx="430" cy="250" r="7" />
+      </g>
+      <g id="graphGroup">
+        <line class="axis" x1="470" y1="60" x2="470" y2="440" />
+        <line class="base-line" x1="470" y1="250" x2="950" y2="250" />
+        <line class="grid-line" x1="470" y1="70" x2="950" y2="70" />
+        <line class="grid-line" x1="470" y1="160" x2="950" y2="160" />
+        <line class="grid-line" x1="470" y1="340" x2="950" y2="340" />
+        <line class="grid-line" x1="470" y1="430" x2="950" y2="430" />
+        <text class="axis-label" x="460" y="75" text-anchor="end">1</text>
+        <text class="axis-label" x="460" y="255" text-anchor="end">0</text>
+        <text class="axis-label" x="460" y="435" text-anchor="end">−1</text>
+        <text class="axis-label" x="470" y="45">sin(θ)</text>
+        <g id="ticks"></g>
+        <line id="connector" class="connector" x1="430" y1="250" x2="950" y2="250" />
+        <path id="wave" class="wave" d="" />
+        <circle id="graphPoint" class="point" cx="950" cy="250" r="7" />
+        <text id="sinLabel" class="axis-label" x="936" y="236" text-anchor="end"></text>
+      </g>
+    </svg>
+  </div>
+  <div class="controls">
+    <button id="toggle" type="button">Pauza</button>
+    <label class="speed">
+      Prędkość obrotu
+      <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1" />
+      <output id="speedOut">1,0×</output>
+    </label>
+    <div class="readouts">
+      <span>θ = <output id="angleOut"></output></span>
+      <span>sin(θ) = <output id="sinOut"></output></span>
+    </div>
+  </div>
+  <p class="note">
+    Przerywana, pozioma linia łączy punkt na okręgu z odpowiadającym mu punktem na wykresie:
+    oba punkty mają zawsze tę samą wysokość, czyli sin(θ). Na wykresie widać ostatni pełny obrót (360°).
+  </p>
+</main>
+<script>
+(() => {
+  const svgNS = "http://www.w3.org/2000/svg";
+  const CX = 250, CY = 250, R = 180;
+  const GX0 = 470, GX1 = 950, GW = GX1 - GX0;
+  const WINDOW = 360;
+  const BASE_SPEED = 60;
+
+  const el = (id) => document.getElementById(id);
+  const arc = el("arc"), radius = el("radius"), circlePoint = el("circlePoint");
+  const connector = el("connector"), wave = el("wave"), graphPoint = el("graphPoint");
+  const sinLabel = el("sinLabel"), ticksGroup = el("ticks");
+  const toggle = el("toggle"), speed = el("speed"), speedOut = el("speedOut");
+  const angleOut = el("angleOut"), sinOut = el("sinOut");
+
+  const deg = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 0 });
+  const num1 = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const num2 = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const ticks = [];
+  for (let i = 0; i < 7; i++) {
+    const line = document.createElementNS(svgNS, "line");
+    line.setAttribute("class", "grid-line");
+    line.setAttribute("y1", CY - R - 8);
+    line.setAttribute("y2", CY + R + 8);
+    const text = document.createElementNS(svgNS, "text");
+    text.setAttribute("class", "tick-label");
+    text.setAttribute("y", CY + R + 30);
+    text.setAttribute("text-anchor", "middle");
+    ticksGroup.append(line, text);
+    ticks.push({ line, text });
+  }
+
+  const state = { theta: 0, running: true, speed: 1, last: null };
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    state.running = false;
+    toggle.textContent = "Wznów";
+  }
+
+  const norm = (a) => ((a % 360) + 360) % 360;
+  const sinDeg = (a) => Math.sin(a * Math.PI / 180);
+
+  function render() {
+    const t = state.theta;
+    const n = norm(t);
+    const s = sinDeg(t);
+    const c = Math.cos(t * Math.PI / 180);
+
+    const px = CX + R * c;
+    const py = CY - R * s;
+    circlePoint.setAttribute("cx", px);
+    circlePoint.setAttribute("cy", py);
+    radius.setAttribute("x2", px);
+    radius.setAttribute("y2", py);
+
+    if (n < 0.05) {
+      arc.setAttribute("d", "");
+    } else {
+      const ar = 38;
+      const large = n > 180 ? 1 : 0;
+      const ax = CX + ar * c;
+      const ay = CY - ar * s;
+      arc.setAttribute("d", `M ${CX + ar} ${CY} A ${ar} ${ar} 0 ${large} 0 ${ax} ${ay}`);
+    }
+
+    const gy = CY - R * s;
+    graphPoint.setAttribute("cx", GX1);
+    graphPoint.setAttribute("cy", gy);
+    connector.setAttribute("x1", px);
+    connector.setAttribute("y1", py);
+    connector.setAttribute("x2", GX1);
+    connector.setAttribute("y2", gy);
+    sinLabel.setAttribute("x", GX1 - 14);
+    sinLabel.setAttribute("y", gy - 14);
+    sinLabel.textContent = `sin(θ) = ${num2.format(s)}`;
+
+    const start = t - WINDOW;
+    const steps = 240;
+    let d = "";
+    for (let i = 0; i <= steps; i++) {
+      const x = GX0 + (i / steps) * GW;
+      const y = CY - R * sinDeg(start + (i / steps) * WINDOW);
+      d += (i === 0 ? "M" : "L") + x.toFixed(2) + " " + y.toFixed(2);
+    }
+    wave.setAttribute("d", d);
+
+    const first = Math.ceil(start / 90);
+    const last = Math.floor(t / 90);
+    let idx = 0;
+    for (let k = first; k <= last && idx < ticks.length; k++, idx++) {
+      const a = k * 90;
+      const x = GX0 + ((a - start) / WINDOW) * GW;
+      const tick = ticks[idx];
+      tick.line.setAttribute("x1", x);
+      tick.line.setAttribute("x2", x);
+      tick.text.setAttribute("x", x);
+      tick.text.textContent = `${deg.format(norm(a))}°`;
+      tick.line.style.display = "";
+      tick.text.style.display = "";
+    }
+    for (; idx < ticks.length; idx++) {
+      ticks[idx].line.style.display = "none";
+      ticks[idx].text.style.display = "none";
+    }
+
+    angleOut.textContent = `${deg.format(n)}° (${num2.format(n * Math.PI / 180)} rad)`;
+    sinOut.textContent = num2.format(s);
+  }
+
+  function frame(time) {
+    if (state.last === null) state.last = time;
+    const dt = Math.min((time - state.last) / 1000, 0.1);
+    state.last = time;
+    if (state.running) state.theta += BASE_SPEED * state.speed * dt;
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  toggle.addEventListener("click", () => {
+    state.running = !state.running;
+    toggle.textContent = state.running ? "Pauza" : "Wznów";
+  });
+
+  speed.addEventListener("input", () => {
+    state.speed = parseFloat(speed.value);
+    speedOut.textContent = `${num1.format(state.speed)}×`;
+  });
+
+  render();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
