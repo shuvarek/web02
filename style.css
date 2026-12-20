@@ -72,3 +72,8 @@
   .load { border: 1px solid var(--grid); border-radius: 8px; display: flex; flex-direction: column; gap: 4px; }
   .load legend { font-size: 0.85rem; color: var(--muted); padding: 0 4px; }
   .load label { display: flex; align-items: center; gap: 6px; }
+  .peak-line-a { stroke: var(--wave); stroke-width: 1; stroke-dasharray: 3 4; }
+  .peak-line-b { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 4; }
+  .measure { stroke: #8e44ad; stroke-width: 1.5; }
+  .measure-label { fill: #8e44ad; font-size: 14px; }
+  .animate { display: flex; align-items: center; gap: 6px; }

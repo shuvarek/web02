@@ -11,13 +11,18 @@
   <p><a href="index.html">← Strona główna</a></p>
   <h1>Rozdział 2: Dwa punkty i przesunięcie fazy φ</h1>
   <p class="lead">
-    Dwa punkty obracają się po tym samym okręgu: A — napięcie (referencja), B — prąd.
-    Kąt φ między promieniami to przesunięcie fazowe: obie sinusoidy mają ten sam kształt,
-    ale są przesunięte względem siebie o φ.
+    Dwa punkty na okręgu: A — napięcie (referencja), B — prąd. Kąt φ między promieniami to
+    przesunięcie fazowe. Odległość między odpowiadającymi górkami fal na osi kątów (strzałka)
+    jest równa φ — rusz suwakiem i zobacz, jak zmienia się ona razem z łukiem na okręgu.
   </p>
   <div class="stage">
     <svg id="scene" viewBox="0 0 1000 500" role="img" aria-labelledby="sceneTitle">
-      <title id="sceneTitle">Animacja: dwa punkty obracające się po okręgu z kątem phi między nimi i dwie przesunięte sinusoidy</title>
+      <title id="sceneTitle">Dwa punkty na okręgu z kątem phi i dwie sinusoidy z zaznaczonym przesunięciem fazy między górkami</title>
+      <defs>
+        <marker id="arrowPhi" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#8e44ad" />
+        </marker>
+      </defs>
       <g id="circleGroup">
         <line class="axis" x1="50" y1="250" x2="450" y2="250" />
         <line class="axis" x1="250" y1="50" x2="250" y2="450" />
@@ -44,17 +49,25 @@
         <text class="axis-label" x="460" y="435" text-anchor="end">−1</text>
         <text class="axis-label" x="470" y="45">sin</text>
         <g id="ticks"></g>
+        <line id="peakLineA" class="peak-line-a" x1="530" y1="70" x2="530" y2="438" />
+        <line id="peakLineB" class="peak-line-b" x1="590" y1="70" x2="590" y2="438" />
         <line id="connectorA" class="connector-a" x1="430" y1="250" x2="950" y2="250" />
         <line id="connectorB" class="connector-b" x1="430" y1="250" x2="950" y2="250" />
         <path id="waveA" class="wave-a" d="" />
         <path id="waveB" class="wave-b" d="" />
         <circle id="graphA" class="point-a" cx="950" cy="250" r="7" />
         <circle id="graphB" class="point-b" cx="950" cy="250" r="7" />
+        <circle id="peakA" class="point-a" cx="530" cy="70" r="5" />
+        <circle id="peakB" class="point-b" cx="590" cy="70" r="5" />
+        <line id="measure" class="measure" x1="590" y1="58" x2="530" y2="58" marker-start="url(#arrowPhi)" marker-end="url(#arrowPhi)" />
+        <text id="measureLabel" class="measure-label" x="560" y="44" text-anchor="middle">φ = 90°</text>
       </g>
     </svg>
   </div>
   <div class="controls">
-    <button id="toggle" type="button">Pauza</button>
+    <label class="animate">
+      <input id="animate" type="checkbox" /> Animuj (obracaj punkty i przesuwaj fale)
+    </label>
     <label class="speed">
       Prędkość obrotu
       <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1" />
@@ -85,8 +98,9 @@
   </div>
   <p class="note">
     Przerywane linie łączą punkty na okręgu z odpowiadającymi punktami na wykresie — każda para ma
-    tę samą wysokość. Przy konwencji φ = φₙ − φₚ obciążenie indukcyjne daje φ &gt; 0 (prąd opóźnia
-    napięcie), a pojemnościowe φ &lt; 0 (prąd wyprzedza napięcie).
+    tę samą wysokość. Przy φ = 0° i φ = 360° fale są zgodne fazowo. Przy konwencji φ = φₙ − φₚ
+    obciążenie indukcyjne daje φ &gt; 0 (prąd opóźnia napięcie), a pojemnościowe φ &lt; 0
+    (prąd wyprzedza napięcie).
   </p>
   <p><a href="rozdzial-1.html">← Rozdział 1: Okrąg i sinusoida</a></p>
 </main>

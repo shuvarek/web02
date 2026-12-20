@@ -2,9 +2,11 @@
   const svgNS = "http://www.w3.org/2000/svg";
   const CX = 250, CY = 250, R = 180;
   const GX0 = 470, GX1 = 950, GW = GX1 - GX0;
-  const WINDOW = 360;
+  const WINDOW = 720;
   const BASE_SPEED = 60;
   const ARC_R = 64;
+  const PEAK_Y = CY - R;
+  const MEASURE_Y = 58;
 
   const el = (id) => document.getElementById(id);
   const arcPhi = el("arcPhi"), phiLabel = el("phiLabel");
@@ -14,8 +16,12 @@
   const connectorA = el("connectorA"), connectorB = el("connectorB");
   const waveA = el("waveA"), waveB = el("waveB");
   const graphA = el("graphA"), graphB = el("graphB");
+  const peakLineA = el("peakLineA"), peakLineB = el("peakLineB");
+  const peakA = el("peakA"), peakB = el("peakB");
+  const measure = el("measure"), measureLabel = el("measureLabel");
   const ticksGroup = el("ticks");
-  const toggle = el("toggle"), speed = el("speed"), speedOut = el("speedOut");
+  const animate = el("animate");
+  const speed = el("speed"), speedOut = el("speedOut");
   const phi = el("phi"), phiOut = el("phiOut");
   const angleOut = el("angleOut"), sinAOut = el("sinAOut"), sinBOut = el("sinBOut");
   const sinBLabel = el("sinBLabel");
@@ -25,7 +31,7 @@
   const num2 = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const ticks = [];
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 10; i++) {
     const line = document.createElementNS(svgNS, "line");
     line.setAttribute("class", "grid-line");
     line.setAttribute("y1", CY - R - 8);
@@ -38,20 +44,15 @@
     ticks.push({ line, text });
   }
 
-  const state = { theta: 0, phi: 90, dir: -1, running: true, speed: 1, last: null };
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    state.running = false;
-    toggle.textContent = "Wznów";
-  }
+  const state = { theta: 720, phi: 90, dir: -1, running: false, speed: 1, last: null };
 
   const norm = (a) => ((a % 360) + 360) % 360;
-  const sinDeg = (a) => Math.sin(a * Math.PI / 180);
-  const cosDeg = (a) => Math.cos(a * Math.PI / 180);
+  const sinDeg = (a) => Math.sin((a * Math.PI) / 180);
+  const cosDeg = (a) => Math.cos((a * Math.PI) / 180);
 
   function wavePath(offset) {
     const start = state.theta - WINDOW;
-    const steps = 240;
+    const steps = 480;
     let d = "";
     for (let i = 0; i <= steps; i++) {
       const x = GX0 + (i / steps) * GW;
@@ -73,7 +74,7 @@
       tick.line.setAttribute("x1", x);
       tick.line.setAttribute("x2", x);
       tick.text.setAttribute("x", x);
-      tick.text.textContent = `${deg.format(norm(a))}°`;
+      tick.text.textContent = `${deg.format(a)}°`;
       tick.line.style.display = "";
       tick.text.style.display = "";
     }
@@ -81,6 +82,40 @@
       ticks[idx].line.style.display = "none";
       ticks[idx].text.style.display = "none";
     }
+  }
+
+  function renderMeasure() {
+    const t = state.theta;
+    const start = t - WINDOW;
+    const px = (a) => GX0 + ((a - start) / WINDOW) * GW;
+    const kA = state.dir < 0 ? Math.floor((t - 450) / 360) : Math.floor((t - 90) / 360);
+    const xAA = 90 + 360 * kA;
+    const xBB = xAA - state.dir * state.phi;
+    const show = state.phi >= 0.05;
+    const items = [peakLineA, peakLineB, peakA, peakB, measure, measureLabel];
+    for (const item of items) item.style.display = show ? "" : "none";
+    if (!show) return;
+    const xa = px(xAA);
+    const xb = px(xBB);
+    peakLineA.setAttribute("x1", xa);
+    peakLineA.setAttribute("x2", xa);
+    peakLineA.setAttribute("y1", PEAK_Y);
+    peakLineA.setAttribute("y2", CY + R + 8);
+    peakLineB.setAttribute("x1", xb);
+    peakLineB.setAttribute("x2", xb);
+    peakLineB.setAttribute("y1", PEAK_Y);
+    peakLineB.setAttribute("y2", CY + R + 8);
+    peakA.setAttribute("cx", xa);
+    peakA.setAttribute("cy", PEAK_Y);
+    peakB.setAttribute("cx", xb);
+    peakB.setAttribute("cy", PEAK_Y);
+    measure.setAttribute("x1", xb);
+    measure.setAttribute("x2", xa);
+    measure.setAttribute("y1", MEASURE_Y);
+    measure.setAttribute("y2", MEASURE_Y);
+    measureLabel.setAttribute("x", (xa + xb) / 2);
+    measureLabel.setAttribute("y", 44);
+    measureLabel.textContent = `φ = ${deg.format(state.phi)}°`;
   }
 
   function render() {
@@ -135,6 +170,7 @@
     waveB.setAttribute("d", wavePath(state.dir * state.phi));
 
     renderTicks();
+    renderMeasure();
 
     angleOut.textContent = `${deg.format(n)}° (${num2.format((n * Math.PI) / 180)} rad)`;
     phiOut.textContent = `${deg.format(state.phi)}° (${num2.format((state.phi * Math.PI) / 180)} rad)`;
@@ -152,9 +188,8 @@
     requestAnimationFrame(frame);
   }
 
-  toggle.addEventListener("click", () => {
-    state.running = !state.running;
-    toggle.textContent = state.running ? "Pauza" : "Wznów";
+  animate.addEventListener("change", () => {
+    state.running = animate.checked;
   });
 
   speed.addEventListener("input", () => {
