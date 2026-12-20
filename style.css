@@ -53,3 +53,22 @@
   .speed { display: flex; align-items: center; gap: 8px; }
   .readouts { display: flex; gap: 24px; font-variant-numeric: tabular-nums; }
   .note { margin-top: 12px; color: var(--muted); font-size: 0.9rem; max-width: 75ch; }
+  .wave-a { fill: none; stroke: var(--wave); stroke-width: 2.5; }
+  .wave-b { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .connector-a { stroke: var(--wave); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .connector-b { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .radius-a { stroke: var(--wave); stroke-width: 2; }
+  .radius-b { stroke: var(--accent); stroke-width: 2; }
+  .point-a { fill: var(--wave); }
+  .point-b { fill: var(--accent); }
+  .arc-phi { fill: none; stroke: #8e44ad; stroke-width: 2; }
+  .phi-label { fill: #8e44ad; font-size: 18px; font-style: italic; }
+  .point-label { font-size: 16px; font-weight: 600; }
+  .label-a { fill: var(--wave); }
+  .label-b { fill: var(--accent); }
+  .phi-control { display: flex; align-items: center; gap: 8px; }
+  .presets { display: flex; align-items: center; gap: 6px; }
+  .preset { padding: 4px 10px; background: #fff; color: var(--ink); border: 1px solid var(--grid); }
+  .load { border: 1px solid var(--grid); border-radius: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .load legend { font-size: 0.85rem; color: var(--muted); padding: 0 4px; }
+  .load label { display: flex; align-items: center; gap: 6px; }

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rozdział 2: Dwa punkty i przesunięcie fazy — Tangens phi</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Strona główna</a></p>
+  <h1>Rozdział 2: Dwa punkty i przesunięcie fazy φ</h1>
+  <p class="lead">
+    Dwa punkty obracają się po tym samym okręgu: A — napięcie (referencja), B — prąd.
+    Kąt φ między promieniami to przesunięcie fazowe: obie sinusoidy mają ten sam kształt,
+    ale są przesunięte względem siebie o φ.
+  </p>
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 1000 500" role="img" aria-labelledby="sceneTitle">
+      <title id="sceneTitle">Animacja: dwa punkty obracające się po okręgu z kątem phi między nimi i dwie przesunięte sinusoidy</title>
+      <g id="circleGroup">
+        <line class="axis" x1="50" y1="250" x2="450" y2="250" />
+        <line class="axis" x1="250" y1="50" x2="250" y2="450" />
+        <circle class="circle-outline" cx="250" cy="250" r="180" />
+        <circle class="center" cx="250" cy="250" r="3.5" />
+        <path id="arcPhi" class="arc-phi" d="" />
+        <line id="radiusA" class="radius-a" x1="250" y1="250" x2="430" y2="250" />
+        <line id="radiusB" class="radius-b" x1="250" y1="250" x2="430" y2="250" />
+        <circle id="pointA" class="point-a" cx="430" cy="250" r="7" />
+        <circle id="pointB" class="point-b" cx="430" cy="250" r="7" />
+        <text id="labelA" class="point-label label-a">A</text>
+        <text id="labelB" class="point-label label-b">B</text>
+        <text id="phiLabel" class="phi-label">φ</text>
+      </g>
+      <g id="graphGroup">
+        <line class="axis" x1="470" y1="60" x2="470" y2="440" />
+        <line class="base-line" x1="470" y1="250" x2="950" y2="250" />
+        <line class="grid-line" x1="470" y1="70" x2="950" y2="70" />
+        <line class="grid-line" x1="470" y1="160" x2="950" y2="160" />
+        <line class="grid-line" x1="470" y1="340" x2="950" y2="340" />
+        <line class="grid-line" x1="470" y1="430" x2="950" y2="430" />
+        <text class="axis-label" x="460" y="75" text-anchor="end">1</text>
+        <text class="axis-label" x="460" y="255" text-anchor="end">0</text>
+        <text class="axis-label" x="460" y="435" text-anchor="end">−1</text>
+        <text class="axis-label" x="470" y="45">sin</text>
+        <g id="ticks"></g>
+        <line id="connectorA" class="connector-a" x1="430" y1="250" x2="950" y2="250" />
+        <line id="connectorB" class="connector-b" x1="430" y1="250" x2="950" y2="250" />
+        <path id="waveA" class="wave-a" d="" />
+        <path id="waveB" class="wave-b" d="" />
+        <circle id="graphA" class="point-a" cx="950" cy="250" r="7" />
+        <circle id="graphB" class="point-b" cx="950" cy="250" r="7" />
+      </g>
+    </svg>
+  </div>
+  <div class="controls">
+    <button id="toggle" type="button">Pauza</button>
+    <label class="speed">
+      Prędkość obrotu
+      <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1" />
+      <output id="speedOut">1,0×</output>
+    </label>
+    <label class="phi-control">
+      Kąt φ
+      <input id="phi" type="range" min="0" max="360" step="1" value="90" />
+      <output id="phiOut">90° (1,57 rad)</output>
+    </label>
+    <div class="presets">
+      Ustaw φ:
+      <button type="button" class="preset" data-phi="0">0°</button>
+      <button type="button" class="preset" data-phi="90">90°</button>
+      <button type="button" class="preset" data-phi="180">180°</button>
+      <button type="button" class="preset" data-phi="270">270°</button>
+    </div>
+    <fieldset class="load">
+      <legend>Charakter obciążenia</legend>
+      <label><input type="radio" name="load" value="ind" checked /> Indukcyjne (prąd opóźnia napięcie)</label>
+      <label><input type="radio" name="load" value="cap" /> Pojemnościowe (prąd wyprzedza napięcie)</label>
+    </fieldset>
+    <div class="readouts">
+      <span>θ = <output id="angleOut"></output></span>
+      <span>napięcie: sin θ = <output id="sinAOut"></output></span>
+      <span>prąd: <span id="sinBLabel">sin(θ − φ)</span> = <output id="sinBOut"></output></span>
+    </div>
+  </div>
+  <p class="note">
+    Przerywane linie łączą punkty na okręgu z odpowiadającymi punktami na wykresie — każda para ma
+    tę samą wysokość. Przy konwencji φ = φₙ − φₚ obciążenie indukcyjne daje φ &gt; 0 (prąd opóźnia
+    napięcie), a pojemnościowe φ &lt; 0 (prąd wyprzedza napięcie).
+  </p>
+  <p><a href="rozdzial-1.html">← Rozdział 1: Okrąg i sinusoida</a></p>
+</main>
+<script src="script-2.js" defer></script>
+</body>
+</html>
